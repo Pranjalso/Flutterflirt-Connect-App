@@ -30,6 +30,17 @@ export default function App() {
   const [workspaces, setWorkspaces] = useState<any[]>([]);
   const [selectedChannel, setSelectedChannel] = useState<{ ws: any; ch: any } | null>(null);
   const [activeWs, setActiveWs] = useState<any | null>(null);
+
+  useEffect(() => {
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      if (selectedChannel) {
+        setSelectedChannel(null);
+        return true;
+      }
+      return false;
+    });
+    return () => sub.remove();
+  }, [selectedChannel]);
   const [showSplash] = useState(false);
   const [loading, setLoading] = useState(true);
 
@@ -106,17 +117,6 @@ export default function App() {
       </>
     );
   }
-
-  useEffect(() => {
-    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
-      if (selectedChannel) {
-        setSelectedChannel(null);
-        return true;
-      }
-      return false;
-    });
-    return () => sub.remove();
-  }, [selectedChannel]);
 
   if (selectedChannel) {
     return (
